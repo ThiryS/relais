@@ -20,7 +20,8 @@
     "test": "vitest run",
     "icon": "electron scripts/make-icon.mjs",
     "dist": "node scripts/dist.mjs",
-    "publier": "node scripts/publish-pi.mjs"
+    "publier": "node scripts/publish-pi.mjs",
+    "publier-github": "node scripts/publish-github.mjs"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.20",

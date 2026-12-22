@@ -6,6 +6,8 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSyn
 import { join } from 'node:path'
 
 const NBSP = '\u00a0'
+/** Dépôt public du code source. */
+const REPO = 'https://github.com/ThiryS/relais'
 export const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const anchor = (version) => `v${version.replaceAll('.', '-')}`
 
@@ -211,6 +213,8 @@ const LANGS = {
     linux: 'Linux 64 bits',
     downloadLinux: 'Version Linux (AppImage)',
     downloadWindows: 'Version Windows',
+    source: 'Code source',
+    openSource: (repo) => `Relais est open source, sous licence GPL-3.0${NBSP}: <a href="${repo}">code source sur GitHub</a>.`,
     footer: (v, linux) =>
       `Relais ${v} pour Windows 10 et 11${linux ? ' et Linux' : ''}. Gratuit, pas d’inscription. Temps de jeu, notes et réglages sont enregistrés sur ton PC.`,
     sha: `SHA-512 de l’installeur${NBSP}:`,
@@ -322,6 +326,8 @@ const LANGS = {
     linux: '64-bit Linux',
     downloadLinux: 'Linux version (AppImage)',
     downloadWindows: 'Windows version',
+    source: 'Source code',
+    openSource: (repo) => `Relais is open source, under the GPL-3.0 license: <a href="${repo}">source code on GitHub</a>.`,
     footer: (v, linux) => `Relais ${v} for Windows 10 and 11${linux ? ' and Linux' : ''}. Free, no sign-up. Playtime, notes and settings are saved on your PC.`,
     sha: 'Installer SHA-512:',
     shaLinux: 'AppImage SHA-512:',
@@ -472,6 +478,7 @@ ${redirect}
 ${body}
 <footer>
   <span>${escape(L.footer(feed.version, !!feed.linux))}</span>
+  <span>${L.openSource(REPO)}</span>
   <span>${L.sha} <code>${escape(feed.sha512)}</code></span>
   ${feed.linux ? `<span>${L.shaLinux} <code>${escape(feed.linux.sha512)}</code></span>` : ''}
 </footer>
@@ -581,6 +588,7 @@ function homePage(L, feed, history, info, folder) {
   <div class="download">
     <a class="button button--primary" href="${r}${escape(feed.file)}"${linuxAttr(feed, r)} download>${icon.download}${escape(L.downloadVersion(feed.version))}</a>
     <a class="button" href="${L.notesFile}">${L.allNotes}</a>
+    <a class="button" href="${REPO}">${L.source}</a>
   </div>
   <span class="meta">${L.windows} · ${size}${linuxSize ? ` · ${L.linux} · ${linuxSize}` : ''} · ${day(feed.date)}</span>
   ${feed.linux ? `<span class="meta other-system"><a href="${r}${escape(feed.file)}" download>${L.downloadWindows}</a> · <a href="${r}${escape(feed.linux.file)}" download>${L.downloadLinux}</a></span>` : ''}

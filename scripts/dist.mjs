@@ -1,7 +1,8 @@
 // Compile l'application, fabrique l'installeur Windows dans release/, puis annonce la nouvelle
 // version dans release/mise-a-jour.json : la version installée la propose alors d'elle-même.
 // Enfin, la version part sur le site de téléchargement du Pi (scripts/publish-pi.mjs), pour les
-// copies installées sur d'autres PC ; `npm run dist -- --sans-pi` s'en passe.
+// copies installées sur d'autres PC ; `npm run dist -- --sans-pi` s'en passe. Puis la release GitHub
+// (`--sans-github` pour s'en passer).
 // Les caches d'Electron et d'electron-builder vont sur E: (règle : rien sur C:).
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'
@@ -67,4 +68,11 @@ console.log(`Version ${version} annoncée dans release/mise-a-jour.json.`)
 if (!process.argv.includes('--sans-pi')) {
   const published = spawnSync('node scripts/publish-pi.mjs', { stdio: 'inherit', shell: true })
   if (published.status !== 0) process.exit(published.status ?? 1)
+}
+
+// Release GitHub (installeur, AppImage, notes) : `--sans-github` s'en passe. Le commit de la version
+// doit être poussé avant, sinon la release est refusée et se relance avec `npm run publier-github`.
+if (!process.argv.includes('--sans-github')) {
+  const released = spawnSync('node scripts/publish-github.mjs', { stdio: 'inherit', shell: true })
+  if (released.status !== 0) process.exit(released.status ?? 1)
 }
