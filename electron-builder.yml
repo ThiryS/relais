@@ -1,0 +1,55 @@
+# Installeur Windows : npm run dist (voir scripts/dist.mjs, qui garde les caches sur E:).
+appId: fr.simon.centralisation-jeux
+# Le nom du produit fixe aussi le dossier des données (%APPDATA%\<nom>) : ne pas le changer.
+# Le nom affiché est « Relais » (raccourcis, fenêtre, programmes installés).
+productName: Programme centralisation Steam Battle.net Epic Games Store
+
+directories:
+  output: release
+  buildResources: build
+
+# L'interface est déjà regroupée par Vite : seul le résultat compilé part dans l'application.
+files:
+  - out/**
+  - resources/**
+  - package.json
+# L'icône doit rester lisible hors de l'archive pour la zone de notification.
+asarUnpack:
+  - resources/**
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: resources/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Relais
+  uninstallDisplayName: Relais
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  # Les comptes, préférences et temps de jeu mesurés restent après une désinstallation.
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+  artifactName: Relais-${version}-installation.exe
+
+# AppImage Linux : construite dans Ubuntu sous WSL (voir scripts/dist-linux.sh, appelé par npm run dist).
+linux:
+  target:
+    - target: AppImage
+      arch: x64
+  icon: resources/icon.png
+  category: Game
+  executableName: relais
+  synopsis: Steam, Epic, Battle.net et Ubisoft Connect dans une seule bibliothèque
+  # Le bureau associe la fenêtre de Relais à son raccourci par ce nom (desktopName dans package.json).
+  syncDesktopName: true
+  desktop:
+    entry:
+      Name: Relais
+  artifactName: Relais-${version}-x86_64.AppImage

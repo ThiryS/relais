@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "composite": true,
+    "paths": { "@shared/*": ["./src/shared/*"] }
+  },
+  "include": ["electron.vite.config.mts", "vitest.config.mts", "src/renderer/src/format.ts", "src/renderer/src/filter.ts", "src/renderer/src/platinumMath.ts", "src/renderer/src/spatialNav.ts", "src/renderer/src/gameTracking.ts", "src/renderer/src/recapMath.ts", "src/renderer/src/art.ts", "src/renderer/src/tvMath.ts", "src/renderer/src/sessionMath.ts", "src/renderer/src/wardrobe.ts", "src/renderer/src/saverMath.ts", "src/renderer/src/masteryPlan.ts", "src/renderer/src/profileMath.ts", "src/main/**/*", "src/preload/**/*", "src/shared/**/*", "tests/**/*"]
+}

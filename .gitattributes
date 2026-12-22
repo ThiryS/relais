@@ -1,0 +1,4 @@
+# Scripts du Raspberry Pi : fins de ligne Unix, sinon bash et python échouent.
+deploy/pi/** text eol=lf
+# Script de construction Linux (exécuté dans WSL) : fins de ligne Unix.
+*.sh text eol=lf

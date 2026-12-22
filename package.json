@@ -1,0 +1,41 @@
+{
+  "name": "centralisation-jeux",
+  "productName": "Programme centralisation Steam Battle.net Epic Games Store",
+  "version": "0.28.0",
+  "description": "Réunit les bibliothèques Steam, Battle.net et Epic Games Store dans une seule application.",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://relais.tawnygames.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThiryS/relais.git"
+  },
+  "main": "out/main/index.js",
+  "desktopName": "relais.desktop",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "icon": "electron scripts/make-icon.mjs",
+    "dist": "node scripts/dist.mjs",
+    "publier": "node scripts/publish-pi.mjs"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.29.20",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "hls.js": "^1.7.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

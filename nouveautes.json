@@ -1,0 +1,201 @@
+{
+  "0.28.0": [
+    "Le module Warframe est retiré : l’onglet Warframe, sa rubrique au mode télé, la rangée « Warframe aujourd’hui » de l’accueil, la vitrine et le badge du profil, et les alertes. AlecaFrame fait déjà tout ça à côté.",
+    "Les réglages « Alertes Warframe » et « Nouveaux objets Warframe » disparaissent avec lui. Warframe reste un jeu comme les autres dans la bibliothèque."
+  ],
+  "0.27.0": [
+    "Relais existe sous Linux, en AppImage à télécharger sur le site. Il lit Steam directement, les jeux Epic installés avec Heroic ou Lutris, et ceux de Battle.net et d’Ubisoft Connect installés avec Lutris, avec le temps de jeu que Lutris a mesuré.",
+    "Sous Linux, les comptes Steam et Epic sont chiffrés par le trousseau du bureau (GNOME Keyring ou KWallet). Sans trousseau, Relais refuse de les enregistrer plutôt que de les écrire en clair.",
+    "Sous Linux, Relais se met à jour tout seul comme sous Windows, et « Retour au jeu » réduit Relais pour laisser le jeu au premier plan. Le module Warframe s’y limite à l’état du monde, AlecaFrame n’existant que sous Windows."
+  ],
+  "0.26.0": [
+    "Relais parle anglais : toute l’application, le mode télé, les notifications, le menu près de l’horloge et le lanceur rapide. Réglages › Général › Langue : « Comme Windows » (par défaut), Français ou English. Le changement est immédiat.",
+    "En anglais, la boutique Steam, la liste de souhaits et l’état du monde de Warframe arrivent en anglais, avec les noms officiels du jeu.",
+    "Le site relais.tawnygames.com existe aussi en anglais, avec un sélecteur FR | EN en haut de page."
+  ],
+  "0.25.4": [
+    "Correctif : en mode télé, le fond du profil (image ou fond animé) couvre tout l’écran, sans bande noire en bas ni bord net sous la barre des rubriques.",
+    "Le site relais.tawnygames.com a de nouvelles captures."
+  ],
+  "0.25.3": [
+    "Correctif : la barre des tâches et les notifications affichent enfin « Relais » et son icône, au lieu d’« Electron ». Un vieux raccourci du menu Démarrer prêtait son nom à l’application ; Relais le retire tout seul au démarrage."
+  ],
+  "0.25.2": [
+    "Correctif : avec l’effet verre, le bilan de l’année retrouve son fond sombre. L’accueil ne transparaît plus derrière les pages du bilan."
+  ],
+  "0.25.1": [
+    "Grand écran : l’interface grandit avec la fenêtre. Agrandie sur un écran 1440p ou 4K, Relais garde les proportions d’une fenêtre ordinaire, au lieu de jaquettes et de textes minuscules.",
+    "Le lanceur rapide (Ctrl+Alt+Espace) garde sa taille, aussi en mode télé."
+  ],
+  "0.25.0": [
+    "Nouvel habillage en verre, façon Apple : onglets en pilule, boutons, panneaux et fenêtres en verre translucide, posés sur l’image floutée du jeu mis en avant.",
+    "Le mode télé passe aussi au verre : barre des rubriques, aide des boutons, panneau d’options et recherche.",
+    "Réglages > Général > « Effet verre » le désactive pour retrouver l’habillage sombre d’avant (aussi dans les réglages du mode télé).",
+    "Correctif : sur une fenêtre basse, les cartes de l’accueil ne montent plus sous la barre de titre."
+  ],
+  "0.24.0": [
+    "Fonds animés sur le profil, comme sur Steam : ton fond Steam équipé (vidéo comprise), ou une image, un GIF ou une vidéo de ton choix. Il reste en place derrière tout le profil.",
+    "Image de profil animée : ton avatar Steam animé s’il en a un, ou un GIF, une image ou une courte vidéo de ton choix.",
+    "Ton cadre d’avatar Steam s’affiche autour de l’image de profil (désactivable).",
+    "Les vidéos se mettent en pause quand la fenêtre est cachée, et restent fixes si Windows limite les animations."
+  ],
+  "0.23.1": [
+    "Jaquettes des jeux Ubisoft Connect retrouvées : au premier lancement, la jaquette de The Division 2 (et des autres) pouvait rester vide.",
+    "Plus généralement, une jaquette trouvée après coup s’affiche aussitôt, même si l’image précédente n’avait pas chargé."
+  ],
+  "0.23.0": [
+    "Nouvelle page « Mon profil », à la manière de Steam, ouverte par ton avatar en haut à droite (ou Ctrl+K) : pseudo, phrase d’accroche, image de profil, fond tiré d’un jeu et couleur au choix.",
+    "Un niveau Relais qui monte en jouant, et 11 badges à paliers (Bronze à Légende) : heures de jeu, jeux finis, journées de jeu, captures, collections, rang de maîtrise Warframe…",
+    "Douze vitrines à ajouter, retirer et ranger dans l’ordre voulu : jeu favori (avec tes succès Steam), en chiffres, activité récente, vitrine de jeux, les plus joués, badges, captures, jeux finis, une collection, Warframe, tes plateformes et « À propos de moi ».",
+    "Compte Steam relié : ton niveau Steam, tes badges et ton ancienneté s’affichent dans « Mes plateformes ».",
+    "Le profil est aussi une rubrique du mode télé, qui défile à la manette."
+  ],
+  "0.22.1": [
+    "Jeux Epic retrouvés avec le nouveau launcher d’Epic : depuis sa mise à jour de décembre, il range sa liste de jeux installés ailleurs, et des jeux comme Fortnite n’apparaissaient plus.",
+    "Leurs jaquettes et images de fond viennent du catalogue du launcher, même sans compte Epic relié."
+  ],
+  "0.22.0": [
+    "Ubisoft Connect rejoint Steam, Epic Games et Battle.net : ses jeux installés apparaissent dans la bibliothèque, avec leur filtre, et se lancent d’un clic.",
+    "Images : la jaquette de Steam quand le jeu y est aussi vendu (trouvée toute seule), sinon celle d’Ubisoft, avec le fond et le logo du jeu pour l’affiche de l’accueil.",
+    "Temps de jeu et jeu en cours mesurés par Relais, comme pour Battle.net : Ubisoft ne les donne pas.",
+    "Désinstallation par Ubisoft Connect, captures de son overlay dans l’onglet Captures, et un bouton qui ouvre Ubisoft Connect dans le panneau Amis."
+  ],
+  "0.21.0": [
+    "Relais peut s’installer sur un autre PC : chaque version est publiée sur relais.tawnygames.com, avec sa page de téléchargement et ses nouveautés.",
+    "Une copie installée ailleurs se met à jour toute seule depuis ce site : elle télécharge la nouvelle version (la progression s’affiche), vérifie son empreinte, puis l’installe comme d’habitude.",
+    "Sur le PC où Relais est construit, rien ne change : les mises à jour viennent toujours de son dossier."
+  ],
+  "0.20.0": [
+    "Warframe › Maîtrise, « À une pièce près » : les objets à qui il ne manque qu’un morceau, les plus gros gains d’abord, avec ce qui manque et où le trouver.",
+    "Reliques en main : sous une pièce Prime qui manque, Relais liste les reliques que tu possèdes déjà et qui peuvent la donner, avec leur raffinement et ta chance de l’obtenir.",
+    "« Pour construire les objets prêts » : toutes les ressources et tous les crédits que demandent ensemble tes objets prêts à construire, face à ton stock, ce qui manque en tête.",
+    "Objectifs : « Suivre comme objectif » dans la case d’un objet le garde en tête de la page et du Codex télé, et ses notifications passent en premier. Il quitte la liste une fois maîtrisé.",
+    "Le plus court vers le rang suivant : le bandeau dit combien d’objets prêts suffisent pour passer, et la barre les montre d’un survol.",
+    "Progression : Relais note ta maîtrise chaque jour et trace les points gagnés sur les 30 derniers jours (la courbe commence aujourd’hui)."
+  ],
+  "0.19.0": [
+    "Warframe › Maîtrise : un clic sur un objet manquant déplie sa case. Schéma principal, chaque pièce (en main, à construire, en fabrication, manquante avec l’endroit où la trouver) et les ressources, ce qui manque en tête.",
+    "En haut de la case, l’essentiel en une ligne : « Il manque : Châssis », « Prêt à construire · 25 000 crédits » ou « En fabrication : prêt dans 3 h ».",
+    "Au mode télé, l’objet choisi dans le Codex montre ses pièces de la même façon, et où trouver la première qui manque.",
+    "Les pièces demandées en double (deux Canons pour des pistolets doubles) sont comptées : un objet n’est plus dit « prêt à construire » avec une seule."
+  ],
+  "0.18.0": [
+    "Schémas et pièces suivis : un schéma principal, un châssis, une culasse… d’un objet qui te manque pour la maîtrise arrive dans ton inventaire ? Relais te prévient, regroupé par objet (« Pour Atlas Prime : Châssis »).",
+    "Prêt à construire : quand la dernière pièce d’un objet manquant est en main, la notification le dit. Un objet déjà lancé en fonderie n’est pas annoncé deux fois.",
+    "Fonderie : Relais regarde chaque minute ce qui est en fabrication, et te prévient quand un objet est terminé, prêt à récupérer. Ce qui attendait déjà avant n’est pas rappelé.",
+    "Tout arrive dans « Nouveau dans ton inventaire » (prêts à construire et nouveaux objets en tête), et au mode télé dans le Codex, avec ce qui est arrivé pour chaque objet."
+  ],
+  "0.17.0": [
+    "Nouveaux objets Warframe : dès qu’AlecaFrame enregistre ton inventaire, Relais repère les objets suivis pour la maîtrise qui viennent d’arriver ou d’être maîtrisés, et t’envoie une notification avec leur liste.",
+    "Un clic sur la notification mène droit aux nouveautés, en tête de la page Maîtrise (ou au Codex, au mode télé), avec les points que chacun peut encore te rapporter.",
+    "Le suivi marche aussi Relais fermé : ce qui est arrivé entre-temps est signalé au lancement suivant. Réglages › Notifications › Nouveaux objets Warframe.",
+    "Les cycles de Warframe (Cetus, Orbis, Cambion, Zariman, Duviri, Terre) restent justes même quand le service public warframestat.us prend du retard : Relais les recalcule, et prévient quand les autres données datent."
+  ],
+  "0.16.0": [
+    "Warframe façon Codex : le module prend l’allure du rapport de maîtrise (or, panneaux biseautés, sceau du rang en losange, titres en capitales).",
+    "Survole un objet, une catégorie ou une source de la page Maîtrise : la barre de rang montre en doré les points qu’ils te rapporteraient, et si ça suffit pour passer de rang. Un clic garde l’aperçu (Échap pour le retirer).",
+    "Plus bas dans la page, une barre fine reste collée en haut pour suivre l’aperçu.",
+    "Au mode télé, la carte Maîtrise s’ouvre sur le Codex : haut et bas parcourent ce qui te rapproche du rang suivant, et la barre montre ce que rapporte chaque objet."
+  ],
+  "0.15.0": [
+    "Tout Relais dans le mode télé : une barre de rubriques en haut de l’écran (Jeux, Statistiques, Captures, Warframe, Réglages), qu’on parcourt avec LB et RB. B ramène aux jeux.",
+    "Statistiques en grand : ton temps de jeu de la semaine et du mois, ta plus grosse journée, les 14 derniers jours à parcourir un à un, et tes cinq jeux les plus joués du mois.",
+    "Captures en grand : une grande grille, la visionneuse plein écran, un diaporama (Y) et un filtre par jeu (X).",
+    "Warframe au canapé : les cycles en direct, Baro Ki’Teer, la Sortie, l’Archonte, le Parcours de l’Acier, les fissures, les invasions, ta maîtrise et ta fonderie. A ouvre le détail.",
+    "Les réglages du canapé se changent à la manette, gauche et droite ; les comptes et les sauvegardes restent dans les réglages complets.",
+    "Le mode télé s’embellit : fonds floutés aux lueurs qui dérivent, cartes en verre dépoli, chiffres qui montent, reflet sur la jaquette choisie, pages qui glissent."
+  ],
+  "0.14.0": [
+    "L’écran de veille du mode télé peut aussi passer des bandes-annonces : celles de tes favoris et de ta liste de souhaits Steam, dans le désordre, en fondu de l’une à l’autre (Réglages › Général › Pendant la veille).",
+    "Avec ou sans son, au choix : le son monte doucement à chaque vidéo, à un volume modéré. Les images restent proposées, et reprennent d’elles-mêmes s’il n’y a aucune bande-annonce à passer."
+  ],
+  "0.13.0": [
+    "« J’ai devant moi… » : dans le tirage au sort, choisis 20 min, 45 min ou 1 h 30 et seuls restent les jeux dont tes sessions habituelles tiennent dans ce temps. Relais apprend la durée de tes sessions au fil de tes parties.",
+    "« Précédemment dans… » : quand tu relances un jeu délaissé depuis plus de deux semaines, une carte te rappelle ta dernière partie : le jour, sa durée, ta dernière capture, les succès gagnés ce jour-là et ta note. Désactivable dans les réglages.",
+    "Le rayon des oubliés : sur l’accueil et dans le mode télé, les jeux installés jamais lancés ou délaissés depuis plus d’un an, dans un ordre qui change chaque jour.",
+    "Le robot gagne des accessoires en jouant : un casque audio, une casquette, une écharpe, une couronne et une manette dorée. Il les porte sur l’accueil et dans le mode télé ; sa tenue se change dans Réglages › Général.",
+    "« Ton jeu est prêt » : une notification quand un téléchargement ou une mise à jour Steam se termine. Un clic lance le jeu.",
+    "Un écran de veille pour le mode télé : sans bouton touché pendant 10 minutes, les images de tes jeux défilent lentement et le robot s’endort sur son canapé. Rien ne reste fixe, ce qui ménage les télés OLED. Le premier bouton le referme sans rien lancer."
+  ],
+  "0.12.0": [
+    "Le vrai mode télé : F11 ouvre une interface à part, pensée pour le canapé. L’image du jeu choisi remplit l’écran, les jeux défilent en rangées (joués récemment, à finir, favoris, tes collections, tous les jeux) et chaque rangée retient où tu t’étais arrêté.",
+    "Tout se pilote à la manette : A joue, X ouvre la fiche, Y cherche, le bouton Menu ouvre le menu (amis, tirage au sort, bilan, réglages, quitter), le bouton Vue les options du jeu (favori, suivi, collections). Les boutons à utiliser sont rappelés en bas de l’écran, et au clavier ce sont les touches qui s’affichent.",
+    "Un clavier virtuel pour chercher un jeu sans quitter le canapé.",
+    "Une petite entrée en scène : le robot Relais joue dans son canapé, se retourne et devient le logo. N’importe quel bouton la passe.",
+    "De petits sons quand la sélection bouge, désactivables dans les réglages.",
+    "Le mode télé peut s’ouvrir tout seul : à l’ouverture de Relais, ou dès qu’une manette s’allume (Réglages › Général › Mode télé).",
+    "Quand ta partie se termine, Relais revient au premier plan, comme une console."
+  ],
+  "0.11.0": [
+    "Journal des erreurs : ce qui échoue (un jeu qui ne se lance pas, une plateforme illisible, un plantage) est noté dans un fichier texte, sans tes clés ni tes codes. Réglages › Général › Journal des erreurs indique combien d’erreurs cette semaine et ouvre le fichier.",
+    "Si un écran plante, Relais affiche un message et un bouton Recharger au lieu d’une fenêtre noire.",
+    "Disque débranché ou jeu supprimé à la main : lancer le jeu dit « Le disque G: est introuvable : rebranche-le » au lieu de ne rien faire. Même chose quand un launcher a été désinstallé.",
+    "Hors ligne, plus de codes techniques : « Pas de connexion Internet pour l’instant. », et les jeux Battle.net gardent leur icône quand leur jaquette ne peut pas se charger.",
+    "Les bandes-annonces de l’accueil démarrent après le carton de classification (ESRB, PEGI) et les logos, et leur boucle aussi."
+  ],
+  "0.10.1": [
+    "Les jeux Battle.net ont enfin leur jaquette : Call of Duty, Overwatch 2, Diablo IV et les autres jeux aussi vendus sur Steam prennent ses images officielles (jaquette, image de fond, logo) ; Diablo II et III, World of Warcraft et StarCraft, la jaquette de leur boîte.",
+    "Textes relus d’un bout à l’autre : tournures harmonisées, et une espace insécable avant « : ? ! ; » et dans les guillemets, pour qu’un point d’interrogation ne parte plus seul à la ligne."
+  ],
+  "0.10.0": [
+    "Nouvelle rubrique Captures : tes captures d’écran Steam, Xbox Game Bar et celles que les jeux rangent dans leur dossier « Screenshots », classées par mois et par jeu. En grand, les flèches passent d’une capture à l’autre ; « Copier l’image » et « Afficher dans l’Explorateur » sont à portée de clic. La fiche de chaque jeu montre aussi tes captures.",
+    "« À quoi jouer ? » : le dé en haut à droite (ou « Tirer au sort » sur la rangée À finir) fait tourner un rouleau de jaquettes parmi tes jeux à finir, jamais lancés ou tous les installés. Ensuite : Jouer, Fiche du jeu ou Relancer.",
+    "Bilan de l’année : ton jeu de l’année, tes jeux lancés, ton top 5, le temps mesuré par Relais et tes jeux finis, à faire défiler puis à enregistrer en image. Sur l’accueil du 1er décembre au 15 janvier, et toute l’année dans Statistiques ou avec Ctrl+K.",
+    "Mises à jour en attente : une carte sur l’accueil liste les jeux Steam à mettre à jour et ouvre la file de téléchargement de Steam.",
+    "Rappel de pause : une notification après 2 h de jeu d’affilée (réglable : 1 h, 1 h 30, 3 h, ou jamais, dans Réglages › Général).",
+    "Les dates du 1er du mois s’écrivent enfin « 1er »."
+  ],
+  "0.9.0": [
+    "Fiche de chaque jeu (bouton « Fiche du jeu » sur l’accueil, clic droit ou Ctrl+K) : où tu en es, ta note, ton temps de jeu semaine par semaine, et pour Steam la description, les captures, les annonces, les DLC et tes succès un par un.",
+    "Suivi des jeux : À faire, En cours, Fini ou Abandonné. Les jeux à faire et en cours ont leur rangée « À finir » sur l’accueil.",
+    "Recherche universelle : Ctrl+K (ou la loupe en haut) trouve un jeu, une rubrique ou un réglage. Entrée ouvre la fiche, Ctrl+Entrée lance le jeu.",
+    "Ta liste de souhaits Steam sur l’accueil, avec les prix du moment, et une notification quand un jeu passe en solde.",
+    "Amis Steam : un bouton montre les jeux que vous avez en commun.",
+    "Le dimanche soir, une notification fait le bilan de ta semaine de jeu.",
+    "Sauvegarde automatique chaque jour de tes favoris, collections, suivi, notes, historique et réglages (jamais tes comptes), restaurable en un clic dans Réglages › Général.",
+    "Le robot Relais prend vie sur l’accueil : il te suit des yeux, cligne, s’endort quand tu t’absentes et s’anime quand un jeu se lance. Un clic sur lui donne une astuce."
+  ],
+  "0.8.0": [
+    "L’application s’appelle désormais Relais : fenêtre, raccourcis du bureau et du menu Démarrer, zone de notification et programmes installés. Tes réglages, comptes et temps de jeu ne bougent pas."
+  ],
+  "0.7.1": [
+    "Nouvelle icône : le petit robot compagnon, dans la barre des tâches, la barre de titre et la zone de notification."
+  ],
+  "0.7.0": [
+    "Accueil plus vivant : la couleur de l’affiche teinte la page, et après 5 secondes sans bouger la souris la bande-annonce du jeu se lance, sans le son (désactivable dans Réglages › Général).",
+    "La jaquette cliquée s’agrandit jusqu’à devenir l’affiche ; l’image de fond défile moins vite que la page.",
+    "Sur l’affiche : dernière annonce Steam du jeu, tes succès Steam avec une barre, et pendant une partie « En jeu depuis 1 h 12 » avec un bouton « Revenir au jeu ».",
+    "Les jeux Epic ont leur grande image de fond, comme ceux de Steam.",
+    "Repère « Mise à jour en attente » sur les jeux Steam à mettre à jour.",
+    "Rangée « Warframe aujourd’hui » sur l’accueil : Baro Ki’Teer, jour ou nuit sur les plaines, invasions utiles et valeur de tes reliques.",
+    "Collections : clic droit sur un jeu › « Collections… » pour ranger tes jeux (VR, Coop…) ; chaque collection a sa rangée sur l’accueil.",
+    "Mode grand écran (icône en haut à droite ou F11) : plein écran, tout en plus grand, et pilotage à la manette (A choisir, B retour, X menu, LB/RB onglets, Start grand écran)."
+  ],
+  "0.6.0": [
+    "Nouveau design, plus épuré : fond plus profond, boutons arrondis, navigation en pastille, Amis et Réglages en icônes dans la barre de titre.",
+    "Nouvel onglet Accueil : le jeu à reprendre en grand avec son image de fond et son logo, puis tes jeux récents, tes favoris et ta bibliothèque en rangées. Un clic sur une jaquette l’affiche en grand, un double-clic le lance.",
+    "Les jeux offerts par Epic et les comptes à connecter passent dans des cartes discrètes sur l’accueil."
+  ],
+  "0.5.0": [
+    "Clic droit sur un jeu : masquer (les applications qui ne sont pas des jeux vont dans « Masqués »), ouvrir son dossier, le désinstaller par sa plateforme.",
+    "Jeux récents dans la barre des tâches : clic droit sur l’icône de l’application pour relancer un des cinq derniers jeux.",
+    "Lanceur rapide au clavier (Ctrl+Alt+Espace, ou un raccourci voisin s’il est pris) : tape le début du nom, Entrée pour jouer.",
+    "Onglet Statistiques : heures de jeu par jour, jeux les plus joués du mois, et ce qui prend de la place sur tes disques.",
+    "Jeux offerts par Epic : bandeau dans la bibliothèque et notification à chaque nouveau jeu gratuit.",
+    "Warframe : alertes pour les invasions et Baro Ki’Teer qui donnent ce qui te manque, nouvel onglet « Reliques et platine » avec les prix de warframe.market, et tes reliques par ère sur les fissures.",
+    "Warframe : l’inventaire se lit de nouveau depuis la dernière mise à jour d’AlecaFrame, qui avait changé son format.",
+    "Notification quand un ami Steam ou Epic lance un jeu : tous tes amis, seulement ceux que tu suis (cloche dans le panneau Amis), ou jamais."
+  ],
+  "0.4.0": [
+    "Le jeu auquel tu joues s’affiche : pastille « En jeu » dans la barre de titre et carte du jeu entourée de vert. Steam, Epic et Battle.net.",
+    "Un clic sur la pastille ramène à la carte du jeu dans la bibliothèque."
+  ],
+  "0.3.0": [
+    "Mises à jour automatiques : une nouvelle version s’installe d’un clic, sans repasser par l’installeur.",
+    "Correction de la description de l’application, abîmée dans la version 0.2.0."
+  ],
+  "0.2.0": [
+    "Barre de titre intégrée façon Windows 11, avec les onglets Bibliothèque et Warframe.",
+    "Module Warframe : maîtrise, fonderie et état du monde, à partir des données d’AlecaFrame."
+  ]
+}

@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Effet verre (préférence « glass ») : barres, panneaux et boutons en verre translucide,
+   posés sur l'image d'ambiance du jeu mis en avant. Tout est sous `html.glass` :
+   l'option désactivée, l'habillage sombre d'origine revient tel quel.
+
+   Le fond d'ambiance est déjà flou : les surfaces posées dessus n'ont besoin que d'être
+   translucides. Le flou d'arrière-plan (coûteux) est réservé à ce qui passe au-dessus
+   d'images nettes : barres, fenêtres, menus, notifications, boutons de l'affiche.
+   ========================================================================== */
+
+html.glass {
+  --glass-fill: rgba(255, 255, 255, 0.075);
+  --glass-fill-hover: rgba(255, 255, 255, 0.13);
+  --glass-fill-active: rgba(255, 255, 255, 0.2);
+  /* Verre qui passe au-dessus d'une image nette : plus dense, flouté. */
+  --glass-float: rgba(28, 30, 38, 0.52);
+  --glass-blur: blur(26px) saturate(185%);
+  --glass-blur-strong: blur(44px) saturate(170%);
+  --glass-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 1px 0 0 rgba(255, 255, 255, 0.07), inset -1px 0 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --glass-drop: 0 18px 44px rgba(0, 0, 0, 0.34);
+  --glass-sheen: radial-gradient(120% 70% at 16% 0%, rgba(255, 255, 255, 0.1), transparent 55%);
+
+  --bg-raised: var(--glass-fill);
+  --bg-hover: var(--glass-fill-hover);
+  --border: rgba(255, 255, 255, 0.1);
+  --radius: 16px;
+}
+
+/* ---------- Image d'ambiance ---------- */
+
+.glass-ambient {
+  display: none;
+}
+html.glass .glass-ambient {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #08090b;
+  pointer-events: none;
+}
+html.glass .glass-ambient img {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(34px) saturate(1.5) brightness(0.62);
+  animation: glass-ambient-in 0.9s ease-out both;
+}
+html.glass .glass-ambient::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 9, 11, 0.15), rgba(8, 9, 11, 0.45) 55%, rgba(8, 9, 11, 0.72)),
+    radial-gradient(90% 70% at 50% 0%, transparent, rgba(8, 9, 11, 0.35));
+  content: '';
+}
+@keyframes glass-ambient-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Barre de titre ---------- */
+
+html.glass .titlebar__nav {
+  border: 0;
+  background: var(--glass-sheen), rgba(255, 255, 255, 0.08);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-rim), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+html.glass .titlebar__tab {
+  color: rgba(255, 255, 255, 0.8);
+}
+html.glass .titlebar__tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+html.glass .titlebar__tab--active,
+html.glass .titlebar__tab--active:hover {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+html.glass .titlebar__tool {
+  border-radius: 999px;
+}
+html.glass .titlebar__tool:hover {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+html.glass .titlebar--scrolled {
+  background: rgba(14, 16, 22, 0.42);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Boutons, puces, champs ---------- */
+
+html.glass .button {
+  border-color: transparent;
+  border-radius: 999px;
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-rim);
+}
+html.glass .button:hover:not(:disabled) {
+  background: var(--glass-sheen), var(--glass-fill-hover);
+}
+html.glass .button--ghost {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+html.glass .button--ghost:hover:not(:disabled) {
+  background: var(--glass-fill);
+  box-shadow: var(--glass-rim);
+}
+html.glass .button--primary {
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 26px rgba(255, 255, 255, 0.16);
+  color: #0b0c10;
+}
+html.glass .button--primary:hover:not(:disabled) {
+  background: #eef1f6;
+}
+html.glass .button--danger {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+/* Sur l'affiche et la fiche d'un jeu, l'image derrière est nette : le verre floute. */
+html.glass .hero .button:not(.button--primary),
+html.glass .gamepage .button:not(.button--primary) {
+  background: var(--glass-sheen), rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--glass-blur);
+}
+
+html.glass .chip {
+  border-color: transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+html.glass .chip:hover:not(:disabled) {
+  background: var(--glass-fill-hover);
+}
+html.glass .chip--active,
+html.glass .chip--active:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: var(--glass-rim);
+}
+
+html.glass .search__input,
+html.glass .sort__select {
+  border-color: transparent;
+  background-color: rgba(255, 255, 255, 0.07);
+  box-shadow: var(--glass-rim);
+}
+html.glass .search__input {
+  border-radius: 999px;
+}
+html.glass .sort__select {
+  border-radius: 12px;
+}
+html.glass .search__input:focus {
+  background-color: rgba(255, 255, 255, 0.11);
+}
+html.glass .field__input,
+html.glass .account__identity,
+html.glass .note__field {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+html.glass .segmented {
+  border-color: transparent;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+html.glass .segmented__option--active,
+html.glass .segmented__option--active:hover,
+html.glass .tabs__tab--active {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Panneaux posés sur l'ambiance ---------- */
+html.glass .showcase,
+html.glass .profile-style,
+html.glass .glass-card {
+  background-color: rgba(22, 24, 30, 0.42);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ---------- Jaquettes : un reflet de verre, des coins plus ronds ---------- */
+
+html.glass .card__cover {
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 26px rgba(0, 0, 0, 0.38);
+}
+html.glass .card__cover::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2), transparent 36%);
+  content: '';
+  pointer-events: none;
+}
+html.glass .tile {
+  border-radius: 18px;
+}
+
+/* ---------- Ce qui flotte : fenêtres, menus, notifications ---------- */
+
+/* Le voile sous une fenêtre ne doit ni flouter ni s'animer en opacité : l'un ou l'autre ferait de lui
+   la limite du flou, et le verre de la fenêtre ne verrait plus la page. Il s'assombrit en couleur. */
+html.glass .overlay {
+  background: rgba(5, 7, 10, 0.42);
+  backdrop-filter: none;
+  animation-name: glass-veil-in;
+}
+/* Le bilan de l'année n'a pas de verre : il garde son voile sombre et flou, qui masque l'accueil. */
+html.glass .overlay--recap {
+  background: rgba(3, 4, 6, 0.82);
+  backdrop-filter: blur(8px);
+}
+@keyframes glass-veil-in {
+  from {
+    background-color: transparent;
+  }
+}
+html.glass .modal {
+  border-radius: 28px;
+}
+html.glass :is(.menu, .toast, .notice) {
+  border-radius: 20px;
+}
+
+/* ---------- Pages qui avaient leur propre fond opaque ---------- */
+
+/* La fiche d'un jeu flotte au-dessus de la page : une feuille de verre épaisse. */
+html.glass .gamepage {
+  border-color: transparent;
+  border-radius: 28px;
+  background: var(--glass-sheen), rgba(20, 22, 29, 0.66);
+  backdrop-filter: var(--glass-blur-strong);
+  box-shadow: var(--glass-rim), 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+html.glass .profile {
+  background: transparent;
+}
+html.glass .profile-backdrop::after {
+  background: linear-gradient(to bottom, rgba(8, 9, 11, 0.2), rgba(8, 9, 11, 0.55) 60%, rgba(8, 9, 11, 0.85));
+}
+
+/* ==========================================================================
+   Mode télé
+   ========================================================================== */
+
+html.glass .tv-nav {
+  background: var(--glass-sheen), rgba(255, 255, 255, 0.08);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 0.12vh 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1vh 4vh rgba(0, 0, 0, 0.3);
+}
+html.glass .tv__hints {
+  background: var(--glass-sheen), rgba(255, 255, 255, 0.08);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 0.12vh 0 rgba(255, 255, 255, 0.26),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+html.glass .tv-chip,
+html.glass .tv__chips > * {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0.1vh 0 rgba(255, 255, 255, 0.28);
+}
+html.glass :is(.tv-panel, .tv-panel--wide) {
+  border-radius: 3.2vh;
+  background: var(--glass-sheen), rgba(24, 26, 34, 0.55);
+  backdrop-filter: var(--glass-blur-strong);
+  box-shadow:
+    inset 0 0.12vh 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 3vh 8vh rgba(0, 0, 0, 0.45);
+}
+html.glass .tv-panel__item--selected {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0.1vh 0 rgba(255, 255, 255, 0.35);
+}
+html.glass .tv-layer {
+  animation-name: glass-veil-in;
+}
+html.glass .tv-layer--search {
+  background: rgba(5, 6, 9, 0.42);
+  backdrop-filter: var(--glass-blur-strong);
+}
+/* Rubriques sans image à elles (réglages, statistiques vides) : l'ambiance de l'application passe dessous. */
+html.glass .tv {
+  background: transparent;
+}
+html.glass .tv-ambient:not(:has(img)) {
+  background: transparent;
+}
+html.glass .tv-tile {
+  border-radius: 2vh;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 1.2vh 3vh rgba(0, 0, 0, 0.4);
+}
+/* Reflet fixe sur chaque jaquette ; celui qui balaie la jaquette choisie reste par-dessus. */
+html.glass .tv-tile::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2), transparent 36%);
+  content: '';
+  pointer-events: none;
+}
+html.glass .tv-row--active .tv-tile--selected {
+  box-shadow:
+    0 0 0 0.35vh #fff,
+    0 0 6vh rgba(255, 255, 255, 0.22),
+    0 2.4vh 5vh rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Replis ---------- */
+
+/* Windows sans effets de transparence (ou « contraste élevé ») : verre opaque, sans flou. */
+@media (prefers-reduced-transparency: reduce) {
+  html.glass {
+    --glass-float: rgba(28, 30, 38, 0.96);
+  }
+  html.glass * {
+    backdrop-filter: none !important;
+  }
+}
+@media (forced-colors: active) {
+  html.glass .glass-ambient {
+    display: none;
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "0.28.0": [
+    "The Warframe module has been removed: the Warframe tab, its TV mode section, the “Warframe today” row on the home page, the profile showcase and badge, and the alerts. AlecaFrame already does all of this on its own.",
+    "The “Warframe alerts” and “New Warframe items” settings are gone with it. Warframe is still a game like any other in your library."
+  ],
+  "0.27.0": [
+    "Relais now runs on Linux, as an AppImage you can download from the website. It reads Steam directly, Epic games installed with Heroic or Lutris, and Battle.net and Ubisoft Connect games installed with Lutris, along with the playtime Lutris recorded.",
+    "On Linux, your Steam and Epic accounts are encrypted by your desktop’s keyring (GNOME Keyring or KWallet). Without a keyring, Relais refuses to save them rather than storing them in plain text.",
+    "On Linux, Relais updates itself just like on Windows, and “Back to game” minimizes Relais so the game is in front. The Warframe module only shows the world state there, since AlecaFrame only exists on Windows."
+  ],
+  "0.26.0": [
+    "Relais speaks English: the whole app, TV mode, notifications, the menu by the clock and the quick launcher. Settings › General › Language: “Same as Windows” (the default), Français or English. The change is instant.",
+    "In English, the Steam store, your wishlist and the Warframe world state come in English too, with the game’s official names.",
+    "The relais.tawnygames.com website is also in English, with an FR | EN switch at the top of the page."
+  ],
+  "0.25.4": [
+    "Fix: in TV mode, your profile background (image or animated background) now fills the whole screen, with no black strip at the bottom and no hard edge under the section bar.",
+    "The relais.tawnygames.com website has new screenshots."
+  ],
+  "0.25.3": [
+    "Fix: the taskbar and notifications finally show “Relais” and its icon instead of “Electron”. An old Start menu shortcut was lending its name to the app; Relais now removes it on its own at startup."
+  ],
+  "0.25.2": [
+    "Fix: with the glass effect on, Year in review gets its dark background back. Home no longer shows through behind its pages."
+  ],
+  "0.25.1": [
+    "Big screens: the interface now scales with the window. Maximized on a 1440p or 4K display, Relais keeps the proportions of a regular window instead of tiny covers and text.",
+    "The quick launcher (Ctrl+Alt+Space) keeps its size, in TV mode too."
+  ],
+  "0.25.0": [
+    "A new glass look, Apple-style: pill-shaped tabs, plus buttons, panels and windows in translucent glass, laid over a blurred image of the featured game.",
+    "TV mode goes glass too: the section bar, button hints, options panel and search.",
+    "Settings › General › “Glass effect” turns it off if you prefer the previous dark look (also in the TV mode settings).",
+    "Fix: in a short window, the Home cards no longer slide up under the title bar."
+  ],
+  "0.24.0": [
+    "Animated profile backgrounds, just like on Steam: your equipped Steam background (videos included), or an image, GIF or video of your choice. It stays put behind your whole profile.",
+    "Animated profile picture: your animated Steam avatar if you have one, or a GIF, image or short video of your choice.",
+    "Your Steam avatar frame shows around your profile picture (you can turn it off).",
+    "Videos pause when the window is hidden, and stay still if Windows is set to reduce animations."
+  ],
+  "0.23.1": [
+    "Ubisoft Connect covers are back: on first launch, the cover for The Division 2 (and others) could stay blank.",
+    "More generally, a cover found later now shows up right away, even if the previous image failed to load."
+  ],
+  "0.23.0": [
+    "A new “My profile” page, Steam-style, opened from your avatar in the top right (or Ctrl+K): display name, tagline, profile picture, a background taken from a game, and the color of your choice.",
+    "A Relais level that goes up as you play, and 11 tiered badges (Bronze to Legend): hours played, games finished, days played, screenshots, collections, Warframe Mastery Rank…",
+    "Twelve showcases to add, remove and arrange however you like: favorite game (with your Steam achievements), by the numbers, recent activity, game showcase, most played, badges, screenshots, finished games, a collection, Warframe, your platforms and “About me”.",
+    "With your Steam account linked, your Steam level, badges and years of service show up in “My platforms”.",
+    "Your profile is also a TV mode section you can scroll through with a controller."
+  ],
+  "0.22.1": [
+    "Epic games are back with Epic’s new launcher: since its December update, it stores its list of installed games somewhere else, and games like Fortnite had stopped showing up.",
+    "Their covers and background images now come from the launcher’s catalog, even without a linked Epic account."
+  ],
+  "0.22.0": [
+    "Ubisoft Connect joins Steam, Epic Games and Battle.net: its installed games show up in your library, with their own filter, and launch in one click.",
+    "Images: the Steam cover when the game is also sold there (found automatically), otherwise Ubisoft’s, with the game’s background and logo for the Home banner.",
+    "Playtime and current game are tracked by Relais, as with Battle.net, since Ubisoft doesn’t provide them.",
+    "Uninstall through Ubisoft Connect, overlay screenshots in the Screenshots tab, and a button in the Friends panel that opens Ubisoft Connect."
+  ],
+  "0.21.0": [
+    "You can now install Relais on another PC: every version is published on relais.tawnygames.com, with its download page and release notes.",
+    "A copy installed elsewhere updates itself from that site: it downloads the new version (with a progress bar), checks its fingerprint, then installs it as usual.",
+    "On the PC where Relais is built, nothing changes: updates still come from its folder."
+  ],
+  "0.20.0": [
+    "Warframe › Mastery, “One part away”: items missing just one piece, biggest gains first, with what’s missing and where to find it.",
+    "Relics on hand: under a missing Prime part, Relais lists the Relics you already own that can drop it, with their refinement and your odds of getting it.",
+    "“To build your ready items”: all the resources and credits your ready-to-build items need in total, compared with your stock, shortfalls first.",
+    "Goals: “Track as goal” in an item’s card pins it to the top of the page and the TV Codex, and its notifications come first. It leaves the list once mastered.",
+    "Shortest path to the next rank: the banner tells you how many ready items are enough to rank up, and the bar shows them on hover.",
+    "Progress: Relais records your Mastery every day and charts the points you’ve earned over the last 30 days (the chart starts today)."
+  ],
+  "0.19.0": [
+    "Warframe › Mastery: click a missing item to expand its card. Main Blueprint, each Component (on hand, to build, in the Foundry, or missing with where to find it) and the resources, shortfalls first.",
+    "The top of the card sums it up in one line: “Missing: Chassis”, “Ready to build · 25,000 credits” or “In the Foundry: ready in 3h”.",
+    "In TV mode, the item you pick in the Codex shows its Components the same way, plus where to find the first missing one.",
+    "Components needed twice (two Barrels for dual pistols) are counted: an item is no longer marked “ready to build” with just one."
+  ],
+  "0.18.0": [
+    "Blueprints and Components tracked: a main Blueprint, a Chassis, a Receiver… for an item you still need for Mastery just landed in your inventory? Relais lets you know, grouped by item (“For Atlas Prime: Chassis”).",
+    "Ready to build: when the last Component of a missing item is on hand, the notification says so. An item already started in the Foundry isn’t announced twice.",
+    "Foundry: Relais checks what’s being built every minute and lets you know when an item is done and ready to claim. Anything that was already waiting isn’t brought up again.",
+    "Everything lands in “New in your inventory” (ready-to-build and new items first), and in the Codex in TV mode, with what arrived for each item."
+  ],
+  "0.17.0": [
+    "New Warframe items: as soon as AlecaFrame saves your inventory, Relais spots tracked Mastery items that just arrived or were just mastered, and sends you a notification listing them.",
+    "Click the notification to jump straight to them at the top of the Mastery page (or the Codex in TV mode), with the points each one can still earn you.",
+    "Tracking works even when Relais is closed: anything that arrived in the meantime is flagged at next launch. Settings › Notifications › New Warframe items.",
+    "Warframe cycles (Cetus, Orbis, Cambion, Zariman, Duviri, Earth) stay accurate even when the public warframestat.us service lags behind: Relais recalculates them, and tells you when other data is out of date."
+  ],
+  "0.16.0": [
+    "Warframe, Codex-style: the module takes on the look of the Mastery report (gold, beveled panels, diamond rank seal, all-caps titles).",
+    "Hover over an item, a category or a source on the Mastery page: the rank bar shows in gold the points they’d earn you, and whether that’s enough to rank up. Click to keep the preview (Esc to clear it).",
+    "Further down the page, a slim bar sticks to the top so you can keep an eye on the preview.",
+    "In TV mode, the Mastery card opens the Codex: up and down browse what brings you closer to the next rank, and the bar shows what each item is worth."
+  ],
+  "0.15.0": [
+    "All of Relais in TV mode: a section bar at the top of the screen (Games, Stats, Screenshots, Warframe, Settings) that you browse with LB and RB. B takes you back to Games.",
+    "Stats, big-screen: your playtime this week and this month, your biggest day, the last 14 days to step through one by one, and your top five games of the month.",
+    "Screenshots, big-screen: a large grid, a full-screen viewer, a slideshow (Y) and a game filter (X).",
+    "Warframe from the couch: live cycles, Baro Ki’Teer, the Sortie, the Archon Hunt, Steel Path, Void Fissures, Invasions, your Mastery and your Foundry. A opens the details.",
+    "Couch settings change with the controller, left and right; accounts and backups stay in the full settings.",
+    "TV mode gets prettier: blurred backgrounds with drifting glows, frosted-glass cards, numbers that count up, a shine on the selected cover, and sliding pages."
+  ],
+  "0.14.0": [
+    "The TV mode screensaver can also play trailers: from your favorites and your Steam wishlist, shuffled, crossfading from one to the next (Settings › General › During screensaver).",
+    "With or without sound, your call: the sound fades in gently on each video, at a moderate volume. Images are still an option, and come back on their own if there’s no trailer to play."
+  ],
+  "0.13.0": [
+    "“I’ve got…”: in the random pick, choose 20 min, 45 min or 1h 30m, and only the games whose usual sessions fit in that time remain. Relais learns how long your sessions last as you play.",
+    "“Previously in…”: when you relaunch a game you haven’t touched in over two weeks, a card reminds you of your last session: the day, how long it lasted, your last screenshot, the achievements you earned that day and your note. You can turn it off in Settings.",
+    "The forgotten shelf: on Home and in TV mode, installed games you’ve never launched or haven’t played in over a year, in an order that changes every day.",
+    "The robot earns accessories as you play: headphones, a cap, a scarf, a crown and a golden controller. It wears them on Home and in TV mode; change its outfit in Settings › General.",
+    "“Your game is ready”: a notification when a Steam download or update finishes. Click it to launch the game.",
+    "A screensaver for TV mode: after 10 minutes without a button press, your game images slowly scroll by and the robot falls asleep on its couch. Nothing stays still, which is easy on OLED TVs. The first button press closes it without launching anything."
+  ],
+  "0.12.0": [
+    "The real TV mode: F11 opens a separate interface built for the couch. The selected game’s image fills the screen, games scroll by in rows (recently played, to finish, favorites, your collections, all games) and each row remembers where you left off.",
+    "Everything works with a controller: A plays, X opens the game page, Y searches, the Menu button opens the menu (friends, random pick, Year in review, settings, quit), and the View button opens the game’s options (favorite, tracking, collections). The buttons you need are shown at the bottom of the screen, and on a keyboard it shows the keys instead.",
+    "An on-screen keyboard to search for a game without leaving the couch.",
+    "A little intro: the Relais robot is gaming on its couch, turns around and becomes the logo. Any button skips it.",
+    "Little sounds when the selection moves, which you can turn off in Settings.",
+    "TV mode can open on its own: when Relais starts, or as soon as a controller turns on (Settings › General › TV mode).",
+    "When your session ends, Relais comes back to the foreground, just like a console."
+  ],
+  "0.11.0": [
+    "Error log: anything that fails (a game that won’t launch, an unreadable platform, a crash) is written to a text file, without your keys or codes. Settings › General › Error log shows how many errors happened this week and opens the file.",
+    "If a screen crashes, Relais shows a message and a Reload button instead of a black window.",
+    "Unplugged drive or game deleted by hand: launching the game now says “Drive G: can’t be found: plug it back in” instead of doing nothing. Same when a launcher has been uninstalled.",
+    "Offline, no more technical codes: “No internet connection right now.”, and Battle.net games keep their icon when their cover can’t load.",
+    "Home trailers start after the rating card (ESRB, PEGI) and the logos, and so does their loop."
+  ],
+  "0.10.1": [
+    "Battle.net games finally get their covers: Call of Duty, Overwatch 2, Diablo IV and the other games also sold on Steam use its official images (cover, background, logo); Diablo II and III, World of Warcraft and StarCraft get their box art.",
+    "All the French text proofread end to end: consistent wording, and a non-breaking space before “: ? ! ;” and inside quotation marks, so a question mark never ends up alone on a new line."
+  ],
+  "0.10.0": [
+    "New Screenshots section: your Steam and Xbox Game Bar screenshots, plus the ones games save in their “Screenshots” folder, sorted by month and by game. In full view, the arrows move from one screenshot to the next; “Copy image” and “Show in File Explorer” are a click away. Each game page shows your screenshots too.",
+    "“What should I play?”: the die in the top right (or “Pick at random” on the To finish row) spins a reel of covers from your games to finish, never launched, or all installed. Then: Play, Game page or Spin again.",
+    "Year in review: your game of the year, the games you launched, your top 5, the time tracked by Relais and your finished games, to scroll through and then save as an image. On Home from December 1 to January 15, and all year round in Stats or with Ctrl+K.",
+    "Pending updates: a card on Home lists the Steam games that need updating and opens Steam’s download queue.",
+    "Break reminder: a notification after 2 hours of play in a row (adjustable to 1h, 1h 30m, 3h, or never, in Settings › General).",
+    "Dates on the first of the month finally read “1st”."
+  ],
+  "0.9.0": [
+    "A page for every game (the “Game page” button on Home, right-click or Ctrl+K): where you’re at, your note, your playtime week by week, and for Steam games the description, screenshots, news, DLC and every one of your achievements.",
+    "Game tracking: To play, Playing, Finished or Dropped. Games to play and in progress get their own “To finish” row on Home.",
+    "Universal search: Ctrl+K (or the magnifying glass at the top) finds a game, a section or a setting. Enter opens the game page, Ctrl+Enter launches the game.",
+    "Your Steam wishlist on Home, with current prices, and a notification when a game goes on sale.",
+    "Steam friends: a button shows the games you have in common.",
+    "On Sunday evenings, a notification sums up your week of gaming.",
+    "Daily automatic backup of your favorites, collections, tracking, notes, history and settings (never your accounts), restorable in one click in Settings › General.",
+    "The Relais robot comes to life on Home: it follows you with its eyes, blinks, falls asleep when you step away and perks up when a game launches. Click it for a tip."
+  ],
+  "0.8.0": [
+    "The app is now called Relais: window, desktop and Start menu shortcuts, system tray and installed programs. Your settings, accounts and playtime stay exactly as they were."
+  ],
+  "0.7.1": [
+    "New icon: the little robot companion, in the taskbar, the title bar and the system tray."
+  ],
+  "0.7.0": [
+    "A livelier Home: the banner’s color tints the page, and after 5 seconds without moving the mouse the game’s trailer starts playing, muted (you can turn this off in Settings › General).",
+    "The cover you click grows into the banner; the background image scrolls slower than the page.",
+    "On the banner: the game’s latest Steam news, your Steam achievements with a progress bar, and while you play, “In game for 1h 12m” with a “Back to game” button.",
+    "Epic games get their big background image, just like Steam games.",
+    "An “Update pending” badge on Steam games that need updating.",
+    "A “Warframe today” row on Home: Baro Ki’Teer, day or night on the Plains, useful Invasions and the value of your Relics.",
+    "Collections: right-click a game › “Collections…” to sort your games (VR, Co-op…); each collection gets its own row on Home.",
+    "Big screen mode (icon in the top right or F11): full screen, everything bigger, and controller support (A to select, B to go back, X for the menu, LB/RB for tabs, Start for big screen)."
+  ],
+  "0.6.0": [
+    "A new, cleaner design: deeper background, rounded buttons, pill-shaped navigation, and Friends and Settings as icons in the title bar.",
+    "New Home tab: the game to pick back up, front and center with its background image and logo, then your recent games, favorites and library in rows. Click a cover to show it big, double-click to launch it.",
+    "Epic free games and accounts to connect move into subtle cards on Home."
+  ],
+  "0.5.0": [
+    "Right-click a game: hide it (apps that aren’t games go to “Hidden”), open its folder, or uninstall it through its platform.",
+    "Recent games in the taskbar: right-click the app icon to relaunch one of your last five games.",
+    "Keyboard quick launcher (Ctrl+Alt+Space, or a similar shortcut if that one’s taken): type the start of the name, press Enter to play.",
+    "Stats tab: hours played per day, your most played games of the month, and what’s taking up space on your drives.",
+    "Epic free games: a banner in the library and a notification for every new free game.",
+    "Warframe: alerts for Invasions and Baro Ki’Teer offering what you’re missing, a new “Relics & Platinum” tab with warframe.market prices, and your Relics by era on the Void Fissures.",
+    "Warframe: your inventory can be read again after the latest AlecaFrame update, which had changed its format.",
+    "A notification when a Steam or Epic friend launches a game: all your friends, only the ones you follow (bell in the Friends panel), or never."
+  ],
+  "0.4.0": [
+    "The game you’re playing is shown: an “In game” pill in the title bar and a green outline around the game’s card. Steam, Epic and Battle.net.",
+    "Click the pill to jump back to the game’s card in the library."
+  ],
+  "0.3.0": [
+    "Automatic updates: a new version installs in one click, without going through the installer again.",
+    "Fixed the app description, which was broken in version 0.2.0."
+  ],
+  "0.2.0": [
+    "A built-in Windows 11–style title bar, with Library and Warframe tabs.",
+    "Warframe module: Mastery, Foundry and world state, based on AlecaFrame data."
+  ]
+}

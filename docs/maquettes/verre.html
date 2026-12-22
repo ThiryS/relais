@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Relais · pistes de design en verre</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050608; font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #fff; padding: 40px 0; }
+  .label { width: 1280px; margin: 0 auto 14px; display: flex; align-items: baseline; gap: 14px; }
+  .label b { font-size: 22px; font-weight: 600; }
+  .label span { color: rgba(255,255,255,.55); font-size: 14px; }
+  .frame { position: relative; width: 1280px; height: 760px; margin: 0 auto 56px; border-radius: 14px; overflow: hidden; isolation: isolate; }
+  .bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center top; }
+  .bg::after { content: ""; position: absolute; inset: 0; }
+
+  .glass { position: relative; backdrop-filter: blur(var(--blur)) saturate(var(--sat)); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--sat));
+    background: var(--glass); border-radius: var(--r);
+    box-shadow: inset 0 1px 0 var(--rim), inset 1px 0 0 var(--rim-side), inset -1px 0 0 var(--rim-side), inset 0 -1px 0 var(--rim-low), 0 18px 40px rgba(0,0,0,.35); }
+  .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 70% at 18% 0%, var(--shine), transparent 55%); mix-blend-mode: screen; }
+
+  .bar { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px; --r: 999px; }
+  .bar a { padding: 8px 16px; border-radius: 999px; font-size: 14px; color: rgba(255,255,255,.82); text-decoration: none; }
+  .bar a.on { background: var(--pill-on); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+  .brand { position: absolute; top: 22px; left: 24px; display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 15px; }
+  .brand i { width: 26px; height: 26px; border-radius: 9px; background: linear-gradient(140deg, #8fd3ff, #4a7dff); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+  .tools { position: absolute; top: 16px; right: 20px; display: flex; gap: 8px; }
+  .tools .glass { width: 40px; height: 40px; --r: 999px; display: grid; place-items: center; font-size: 15px; color: rgba(255,255,255,.85); }
+  .tools .me { background-size: cover; }
+
+  .hero { position: absolute; left: 56px; top: 150px; width: 560px; }
+  .hero .plat { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; padding: 6px 12px; --r: 999px; margin-bottom: 18px; }
+  .hero .plat::after { content: none; }
+  .hero h1 { font-size: 54px; line-height: 1.02; font-weight: 700; letter-spacing: -.02em; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+  .hero p { margin-top: 12px; color: rgba(255,255,255,.86); font-size: 15px; text-shadow: 0 1px 12px rgba(0,0,0,.7); }
+  .actions { display: flex; gap: 10px; margin-top: 26px; }
+  .play { padding: 14px 30px; border-radius: 999px; font-size: 16px; font-weight: 600; color: var(--play-ink); background: var(--play); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 30px var(--play-glow); }
+  .sec { padding: 14px 22px; --r: 999px; font-size: 15px; }
+
+  .side { position: absolute; right: 24px; top: 150px; width: 320px; padding: 20px; --r: 26px; }
+  .side h3 { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.6); margin-bottom: 14px; letter-spacing: .02em; }
+  .stat { display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+  .stat:first-of-type { border-top: 0; }
+  .stat b { font-weight: 600; }
+  .ring { display: flex; gap: 14px; align-items: center; margin-top: 12px; padding: 12px; --r: 18px; }
+  .ring em { font-style: normal; font-size: 26px; font-weight: 700; }
+  .ring small { color: rgba(255,255,255,.65); font-size: 12px; }
+
+  .shelf { position: absolute; left: 24px; right: 24px; bottom: 22px; padding: 16px 18px 18px; --r: 30px; }
+  .shelf h3 { font-size: 14px; font-weight: 600; margin: 0 4px 12px; display: flex; justify-content: space-between; }
+  .shelf h3 span { color: rgba(255,255,255,.55); font-weight: 400; }
+  .covers { display: flex; gap: 14px; }
+  .cover { flex: 1; min-width: 0; height: 192px; border-radius: 18px; background-size: cover; background-position: center; flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 22px rgba(0,0,0,.4); position: relative; overflow: hidden; }
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 38%); }
+  .cover.sel { outline: 3px solid var(--sel); outline-offset: 3px; }
+
+  /* A : verre liquide, fidèle à Apple : très clair, très transparent, beaucoup de reflet. */
+  .a { --blur: 22px; --sat: 190%; --glass: rgba(255,255,255,.10); --rim: rgba(255,255,255,.55); --rim-side: rgba(255,255,255,.16); --rim-low: rgba(255,255,255,.12);
+       --shine: rgba(255,255,255,.22); --pill-on: rgba(255,255,255,.22); --play: #fff; --play-ink: #0b0c10; --play-glow: rgba(255,255,255,.25); --sel: #fff; }
+  .a .bg::after { background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.25) 55%, rgba(0,0,0,.55)); }
+
+  /* B : givré sombre : le verre ne sert qu'à l'habillage, plus dense, plus lisible, dans l'esprit actuel de Relais. */
+  .b { --blur: 40px; --sat: 140%; --glass: rgba(14,16,22,.55); --rim: rgba(255,255,255,.22); --rim-side: rgba(255,255,255,.07); --rim-low: rgba(0,0,0,.4);
+       --shine: rgba(255,255,255,.07); --pill-on: rgba(120,160,255,.28); --play: #5b8cff; --play-ink: #fff; --play-glow: rgba(91,140,255,.45); --sel: #5b8cff; }
+  .b .bg { filter: saturate(.85); }
+  .b .bg::after { background: linear-gradient(to right, rgba(6,7,10,.75), rgba(6,7,10,.15) 60%), linear-gradient(to bottom, transparent 40%, rgba(6,7,10,.85)); }
+
+  /* C : cristal teinté : le verre prend la couleur du jeu choisi (ici le rouge de Warframe). */
+  .c { --tint: 214, 74, 60; --blur: 26px; --sat: 200%; --glass: rgba(var(--tint), .16); --rim: rgba(255,220,210,.6); --rim-side: rgba(var(--tint), .35); --rim-low: rgba(var(--tint), .25);
+       --shine: rgba(255,200,190,.25); --pill-on: rgba(var(--tint), .45); --play: linear-gradient(180deg, rgb(245,120,100), rgb(200,60,48)); --play-ink: #fff; --play-glow: rgba(var(--tint), .6); --sel: rgb(245,120,100); }
+  .c .bg::after { background: radial-gradient(80% 60% at 20% 30%, transparent, rgba(40,6,4,.35)), linear-gradient(to bottom, transparent 35%, rgba(30,6,4,.8)); }
+  .c .halo { position: absolute; z-index: -1; left: -100px; bottom: -160px; width: 900px; height: 420px; border-radius: 50%; background: rgba(var(--tint), .35); filter: blur(90px); }
+</style>
+</head>
+<body>
+<script>
+  const cdn = (id, f) => `https://cdn.akamai.steamstatic.com/steam/apps/${id}/${f}`
+  const games = [230410, 2221490, 1086940, 1091500, 553850, 1145350, 1245620, 271590, 1174180]
+  const variants = [
+    ['a', 'A · Verre liquide', 'fidèle à Apple : transparent, lumineux, capsules flottantes'],
+    ['b', 'B · Givré sombre', 'le verre seulement pour l’habillage, plus dense et plus lisible'],
+    ['c', 'C · Cristal teinté', 'le verre prend la couleur du jeu sélectionné']
+  ]
+  for (const [k, title, sub] of variants) {
+    document.write(`
+    <div class="label"><b>${title}</b><span>${sub}</span></div>
+    <div class="frame ${k}" id="${k}">
+      <div class="bg" style="background-image:url(${cdn(230410, 'library_hero.jpg')})"></div>
+      ${k === 'c' ? '<div class="halo"></div>' : ''}
+      <div class="brand"><i></i>Relais</div>
+      <nav class="bar glass"><a class="on">Accueil</a><a>Bibliothèque</a><a>Captures</a><a>Statistiques</a><a>Warframe</a></nav>
+      <div class="tools"><div class="glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div class="glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="glass me" style="background-image:url(${cdn(230410, 'library_600x900.jpg')})"></div></div>
+      <div class="hero">
+        <div class="plat glass">● Steam · dernière session hier</div>
+        <h1>Warframe</h1>
+        <p>412 h de jeu · rang de maîtrise 25 · 3 objets en fonderie prêts</p>
+        <div class="actions"><div class="play">▶ Jouer</div><div class="sec glass">Détails</div><div class="sec glass" style="display:grid;place-items:center;padding:0 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div></div>
+      </div>
+      <aside class="side glass">
+        <h3>Cette semaine</h3>
+        <div class="stat"><span>Temps de jeu</span><b>11 h 40</b></div>
+        <div class="stat"><span>Jeux lancés</span><b>4</b></div>
+        <div class="stat"><span>Amis en ligne</span><b>3</b></div>
+        <div class="ring glass"><em>7</em><div><div>Niveau du profil</div><small>220 XP avant le niveau 8</small></div></div>
+      </aside>
+      <section class="shelf glass">
+        <h3>Reprendre <span>21 jeux · 4 plateformes</span></h3>
+        <div class="covers">${games.map((g, i) => `<div class="cover${i === 0 ? ' sel' : ''}" style="background-image:url(${cdn(g, 'library_600x900.jpg')})"></div>`).join('')}</div>
+      </section>
+    </div>`)
+  }
+</script>
+</body>
+</html>
