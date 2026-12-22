@@ -8,3 +8,6 @@ release/
 *.sqlite
 *.db
 *.tsbuildinfo
+
+# Réglages npm propres à la machine du mainteneur (cache sur E:)
+.npmrc
