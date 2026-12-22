@@ -12,7 +12,7 @@ Steam, Epic Games, Battle.net and Ubisoft Connect in a single desktop app, for W
 <a href="README.md">Français</a>
 </p>
 
-![The Relais home page](site/captures/mini/accueil.jpg)
+![The Relais home page](site/captures-en/mini/accueil.jpg)
 
 Relais reads the games each launcher has installed, puts them in one library and starts them directly. It also
 tracks your playtime, including for Battle.net and Ubisoft Connect, which don't report it, and has a TV mode
